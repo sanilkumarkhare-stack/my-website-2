@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A fun interactive page to say hi and test your knowledge!">
+    <title>Fun Interactive Page 😄</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #ff6ec4, #7873f5, #42e695, #ff9a9e);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .page {
+            display: none;
+            padding: 20px;
+            animation: fade 0.8s ease-in-out;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            background: white;
+            color: #333;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        iframe {
+            max-width: 100%;
+            width: 90%;
+            height: 500px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: none;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <!-- MUSIC -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- PAGE 1 -->
+    <div class="page" id="page1" style="display: flex;">
+        <h1>Hii 👋</h1>
+        <p>Choose how you want to say hi</p>
+        <div>
+            <button onclick="nextPage()">Hey</button>
+            <button onclick="nextPage()">Hello</button>
+            <button onclick="nextPage()">Hi</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="page2">
+        <button class="back-btn" onclick="prevPage()">Back</button>
+        <h1>How Well Do You Know Me? 😎</h1>
+        <p>Let’s see 👀</p>
+        <button onclick="nextPage2()">Start</button>
+    </div>
+
+    <!-- PAGE 3 (FORM) -->
+    <div class="page" id="page3">
+        <button class="back-btn" onclick="prevPage2()">Back</button>
+        <h1>Answer Here ✨</h1>
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfta2rv1C_zd0F7D27v4WDubJ0UVmhGe1FIJU6eP3JdBEH0gg/viewform?embedded=true">
+        </iframe>
+    </div>
+
+    <footer>Made with ❤️ for fun!</footer>
+
+    <script>
+        function nextPage() {
+            document.getElementById("page1").style.display = "none";
+            document.getElementById("page2").style.display = "flex";
+            const music = document.getElementById("bgMusic");
+            music.play().catch(error => console.log("Audio play failed:", error));
+        }
+
+        function nextPage2() {
+            document.getElementById("page2").style.display = "none";
+            document.getElementById("page3").style.display = "flex";
+        }
+
+        function prevPage() {
+            document.getElementById("page2").style.display = "none";
+            document.getElementById("page1").style.display = "flex";
+        }
+
+        function prevPage2() {
+            document.getElementById("page3").style.display = "none";
+            document.getElementById("page2").style.display = "flex";
+        }
+    </script>
+</body>
+</html>
